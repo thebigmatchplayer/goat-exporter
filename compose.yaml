@@ -1,0 +1,11 @@
+services:
+  goat-exporter:
+    image: goat-exporter:latest
+    container_name: goat-exporter
+    network_mode: host
+    environment:
+      - GOAT_RPC_ENDPOINT=http://localhost:8545/
+      - GOAT_SCRAPE_INTERVAL=3
+      - GOAT_EXPORTER_PORT=1234
+    restart: unless-stopped
+
